@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GVPCEW Cloud Notes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="logged-out">
+  <header class="topbar">
+    <div class="brand">☁️ <span>GVPCEW Cloud Notes</span></div>
+    <div class="header-actions">
+      <span id="userStatus" class="user-status">Not logged in</span>
+      <button id="logoutBtn" class="small secondary hidden" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">GVPCEW NOTES SHARING PORTAL</p>
+      <h1>Cloud-Based Notes Sharing System</h1>
+      <p>Share PDF and PowerPoint notes with GVPCEW classmates and access them anywhere.</p>
+
+    </section>
+
+    <div class="columns">
+      <section class="panel" aria-labelledby="account-heading">
+        <h2 id="account-heading">Student Login / Sign Up</h2>
+        <p class="muted">Please log in first. Only signed-in students can upload, view and download notes.</p>
+        <div id="setupNotice" class="notice hidden" role="status">
+          First connect your Supabase project: open <code>app.js</code> and paste your Project URL and publishable key.
+        </div>
+        <div id="loginArea">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" placeholder="student@example.com" />
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" />
+          <div class="button-row">
+            <button id="signupBtn" type="button">Create account</button>
+            <button id="loginBtn" class="secondary" type="button">Log in</button>
+          </div>
+          <p class="small-note">For new accounts, check your email if confirmation is enabled.</p>
+        </div>
+        <div id="loggedInArea" class="success hidden">✅ Login successful. Choose your branch and upload or view notes below.</div>
+      </section>
+
+      <section class="panel" aria-labelledby="upload-heading">
+        <h2 id="upload-heading">1. Upload Notes</h2>
+        <p class="muted">Maximum 10 MB per file.</p>
+        <div id="uploadArea">
+          <label for="department">Department</label>
+          <select id="department" required>
+            <option value="">Select branch</option>
+            <option value="EEE">EEE</option>
+            <option value="ECE">ECE</option>
+            <option value="CSE">CSE</option>
+            <option value="CSM">CSM</option>
+            <option value="IT">IT</option>
+          </select>
+          <label for="subject">Subject name</label>
+          <input id="subject" type="text" maxlength="60" placeholder="Type subject, e.g. Artificial Intelligence" required />
+          <label for="pdfFile">Choose PDF / PPT / PPTX</label>
+          <input id="pdfFile" type="file" accept=".pdf,.ppt,.pptx" />
+          <button id="uploadBtn" class="wide" type="button" disabled>Upload to cloud</button>
+          <p id="uploadHint" class="small-note">Log in first to enable uploading.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel notes-panel" aria-labelledby="notes-heading">
+      <div class="notes-head">
+        <div>
+          <h2 id="notes-heading">2. View and Download Notes</h2>
+          <p class="muted">Select branch, search, view PDFs or PPTX slides, and download your notes.</p>
+        </div>
+        <button id="refreshBtn" type="button" class="secondary small">↻ Refresh</button>
+      </div>
+      <div class="filter-row">
+        <div>
+          <label for="departmentFilter">Filter by department</label>
+          <select id="departmentFilter">
+            <option value="all">All departments</option>
+            <option value="EEE">EEE</option>
+            <option value="ECE">ECE</option>
+            <option value="CSE">CSE</option>
+            <option value="CSM">CSM</option>
+            <option value="IT">IT</option>
+          </select>
+        </div>
+        <div>
+          <label for="searchBox">Find a note</label>
+          <input id="searchBox" type="search" placeholder="Search file or subject..." aria-label="Search shared notes" />
+        </div>
+      </div>
+      <div id="notesList" class="notes-list"><p class="empty">Connect Supabase to load notes.</p></div>
+    </section>
+    <!-- Local-in-browser PPTX preview; file stays in this user's browser. -->
+    <div id="pptxPreview" class="pptx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pptxTitle">
+      <div class="pptx-dialog">
+        <div class="pptx-topline">
+          <div>
+            <h2 id="pptxTitle">PowerPoint Preview</h2>
+            <p id="pptxStatus" class="muted" aria-live="polite">Preparing slides...</p>
+          </div>
+          <button id="pptxClose" class="secondary" type="button">Close ✕</button>
+        </div>
+        <div class="pptx-canvas-area"><canvas id="pptxCanvas" aria-label="PowerPoint slide"></canvas></div>
+        <div class="pptx-controls">
+          <button id="pptxPrev" class="secondary" type="button" disabled>← Previous</button>
+          <span id="pptxCounter" aria-live="polite">Slide —</span>
+          <button id="pptxNext" class="secondary" type="button" disabled>Next →</button>
+        </div>
+        <p class="small-note">PPTX preview works in this browser. Older .ppt files: download and save as .pptx in PowerPoint/WPS before uploading again. Some slide effects may appear differently.</p>
+      </div>
+    </div>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+  </main>
+  <footer>GVPCEW Notes Sharing Portal • HTML + CSS + JavaScript + Supabase Cloud Storage</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- PPTX preview runs locally; JSZip and PptxViewJS are only parsing libraries. -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxviewjs/dist/PptxViewJS.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

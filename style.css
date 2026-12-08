@@ -1,0 +1,95 @@
+:root { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #182139; background: #f4f7fc; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.topbar { background: #fff; padding: 16px max(24px, calc((100vw - 1050px)/2)); border-bottom: 1px solid #e6eaf2; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand { display:flex; align-items:center; gap:8px; font-size:19px; font-weight:800; color:#1d3670; }
+.header-actions { display:flex; gap:12px; align-items:center; }
+.user-status { color:#64748b; font-size:12px; overflow-wrap:anywhere; }
+.container { max-width:1050px; margin:auto; padding:28px 20px 40px; }
+.hero { background: linear-gradient(120deg,#173977,#3179c9); color:white; border-radius:18px; padding:34px 34px 38px; margin-bottom:22px; }
+.eyebrow { text-transform:uppercase; letter-spacing:.13em; font-size:12px; font-weight:800; opacity:.85; }
+h1 { font-size:clamp(26px, 5vw, 38px); margin:8px 0; line-height:1.15; }
+.hero p:not(.eyebrow) { color:#e5efff; margin-bottom:0; }
+.columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.panel { background:white; border:1px solid #e5eaf3; border-radius:17px; padding:25px; box-shadow:0 6px 22px rgba(31,56,100,.045); }
+h2 { font-size:20px; margin:0 0 8px; }
+.muted { font-size:14px; color:#697589; margin:0 0 19px; line-height:1.5; }
+label { display:block; margin:14px 0 7px; color:#334155; font-size:13px; font-weight:700; }
+input,select { width:100%; background:white; color:#1e293b; border:1px solid #cfd8e7; border-radius:9px; padding:12px 11px; font:inherit; min-width:0; }
+input:focus,select:focus { outline:2px solid #93b9fe; outline-offset:1px; }
+input[type=file] { font-size:13px; }
+button { background:#245dc5; color:white; border:none; border-radius:10px; padding:12px 17px; font:inherit; font-size:14px; font-weight:750; cursor:pointer; }
+button:hover:not(:disabled) { background:#184994; }
+button.secondary { background:#edf2fc; color:#214785; }
+button.secondary:hover:not(:disabled) { background:#dce8fb; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.button-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.wide { margin-top:16px; width:100%; }
+.small { padding:9px 13px; }
+.hidden { display:none !important; }
+.small-note { color:#79869b; font-size:12px; line-height:1.5; }
+.success { background:#e9f8ef; border:1px solid #b7e8c9; color:#16663b; border-radius:10px; padding:16px; font-size:14px; }
+.notes-panel { margin-top:20px; }
+.notes-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+.notes-list { margin-top:17px; display:grid; gap:10px; }
+.note { background:#f9fbff; border:1px solid #e8eef8; padding:14px; border-radius:11px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.note-title { font-weight:750; overflow-wrap:anywhere; margin-bottom:4px; }
+.note-meta { font-size:12px; color:#6f8095; }
+.note a { text-decoration:none; white-space:nowrap; background:#e8f0fe; border-radius:8px; padding:9px 12px; color:#1d4d9c; font-weight:700; font-size:13px; }
+.note a:hover { background:#d6e5ff; }
+.empty { padding:20px; color:#7a8799; background:#f8fafd; border-radius:10px; text-align:center; }
+.notice { margin-top:18px; border-radius:9px; padding:12px 14px; color:#152645; background:#fff4cf; font-size:13px; }
+.notice code { font-weight:800; }
+.message { margin:15px 4px 0; min-height:20px; font-size:14px; color:#23549f; }
+.message.error { color:#aa2b41; }
+footer { padding:25px; text-align:center; color:#8290a4; font-size:12px; }
+@media(max-width:720px) { .columns { grid-template-columns:1fr; } .topbar { padding:15px 18px; } .brand { font-size:16px; } .header-actions { flex-wrap:wrap; justify-content:flex-end; } .hero { padding:27px 24px; } .panel { padding:20px; } .notes-head { flex-wrap:wrap; } .note { align-items:flex-start; flex-direction:column; } }
+
+/* Subtle GVPCEW watermark; the official image URL must remain accessible. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://www.gvpcew.ac.in/IQAC/images/gvpcew%20logo.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(350px, 68vw);
+  opacity: 0.20;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Departments, search, and owner-only delete action */
+.filter-row { display:grid; grid-template-columns:220px minmax(0,1fr); align-items:end; gap:14px; }
+.note-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+button.delete-note { background:#fff0f0; color:#a11d2a; border:1px solid #f2c0c5; padding:9px 12px; font-size:13px; }
+button.delete-note:hover:not(:disabled) { background:#ffdfe1; }
+@media(max-width:600px) { .filter-row { grid-template-columns:1fr; gap:2px; } }
+
+/* AUTH GATE: login is the only page shown before authentication. */
+body.logged-out .hero,
+body.logged-out [aria-labelledby="upload-heading"],
+body.logged-out .notes-panel,
+body.logged-out #loggedInArea { display: none !important; }
+body.logged-out .columns { display: block; max-width: 480px; margin: 52px auto 0; }
+body.logged-out [aria-labelledby="account-heading"] { display: block; }
+body.logged-in [aria-labelledby="account-heading"] { display: none !important; }
+body.logged-in .columns { display: block; }
+body.logged-in [aria-labelledby="upload-heading"] { max-width: 100%; }
+body.logged-out main.container { min-height: 72vh; }
+.note-actions button { padding: 9px 12px; }
+
+
+/* Private PPTX preview dialog. On all screen sizes it fits the viewport. */
+.pptx-modal { position:fixed; inset:0; background:rgba(15,23,42,.78); z-index:10001;
+  display:flex; align-items:center; justify-content:center; padding:12px; }
+.pptx-dialog { background:#fff; border-radius:13px; width:min(1100px,100%); max-height:96vh;
+  overflow-y:auto; padding:16px; box-shadow:0 16px 48px rgba(0,0,0,.3); }
+.pptx-topline { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.pptx-topline .muted { margin-bottom:8px; }
+.pptx-canvas-area { display:flex; justify-content:center; align-items:center; background:#f3f4f6;
+  min-height:220px; border-radius:9px; overflow:auto; padding:9px; }
+#pptxCanvas { display:block; max-width:100%; height:auto; background:#fff; }
+.pptx-controls { display:flex; justify-content:center; align-items:center; gap:16px; margin:12px 0; }
+#pptxCounter { white-space:nowrap; font-weight:700; }
+@media(max-width:600px) { .pptx-dialog {padding:11px;} .pptx-controls {gap:8px;} .pptx-controls button {padding:10px;} }
